@@ -1,0 +1,5 @@
+.bar { display:flex; gap:1rem; align-items:center; justify-content:space-between; margin-bottom:1rem; }
+.form { display:grid; gap:1rem; max-width:520px; }
+label { display:grid; gap:.5rem; }
+.error { color:crimson; }
+button[disabled] { opacity:.6; cursor:not-allowed; }

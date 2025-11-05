@@ -1,0 +1,36 @@
+<section class="page">
+    <header class="bar">
+        <h2>Faults</h2>
+        <nav><a routerLink="/faults/create">+ Create Fault</a></nav>
+        <div class="actions">
+    <select #sev (change)="onSeverityChange(sev.value)">
+      <option>All</option>
+      <option>Low</option>
+      <option>Major</option>
+      <option>Critical</option>
+    </select>
+    <label>
+      <input
+        #openOnly
+        type="checkbox"
+        [checked]="store.onlyOpen()"
+        (change)="store.setOnlyOpen(openOnly.checked)" />
+      Open only
+    </label>
+            <button (click)="store.load()">Reload</button>
+        </div>
+    </header>
+
+<p class="hint">Current MTTR: <strong>{{store.mttrHours()}}h</strong></p>
+
+@if (store.loading()) { <p>Loading…</p> } @else {
+  <ul class="list">
+    @for (f of store.list(); track f.id) {
+      <li>
+        <a [routerLink]="['/faults', f.id]">{{f.description}}</a>
+        <small> — {{f.severity}} • Opened {{f.openedOn}} @if (f.closedOn) { • Closed {{f.closedOn}} }</small>
+      </li>
+    } @empty { <p>No faults match filters.</p> }
+  </ul>
+}
+</section>

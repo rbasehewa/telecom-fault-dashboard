@@ -1,0 +1,15 @@
+<section class="container">
+  <h1>Telecom Network Fault Dashboard</h1>
+  <p>Angular 21 demo with <strong>signals</strong>, <strong>inject()</strong>, <strong>lazy routes</strong>, and <strong>HttpOnly cookies</strong>.</p>
+
+  <!-- NEW control flow in Angular (v17+; preferred in v18+ and v21): @if/@for
+       Why better than *ngIf/*ngFor? Compiles directly, cleaner syntax, better type narrowing, fewer <ng-template> wrappers. -->
+  @if (true) {
+    <nav class="links">
+      <a routerLink="/sites">Sites</a>
+      <a routerLink="/faults">Faults</a>
+      <a routerLink="/reports">Reports</a>
+      <a routerLink="/login">Login</a>
+    </nav>
+  }
+</section>

@@ -1,0 +1,25 @@
+<header class="bar">
+  <h2>Sites</h2>
+  <div class="actions">
+<select #typeSel (change)="onTypeChange(typeSel.value)">
+  <option>All</option>
+  <option>Fibre</option>
+  <option>5G</option>
+</select>
+
+<select #regionSel (change)="onRegionChange(regionSel.value)">
+  <option>All</option><option>North</option><option>South</option><option>East</option><option>West</option>
+</select>
+
+
+    <button (click)="load()">Reload</button>
+  </div>
+</header>
+
+@if (loading()) { <p>Loading…</p> } @else {
+  <ul class="list">
+    @for (s of list(); track s.id) {
+      <li><strong>{{s.name}}</strong> — {{s.region}} • {{s.type}}</li>
+    } @empty { <p>No sites found.</p> }
+  </ul>
+}

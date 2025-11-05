@@ -1,0 +1,22 @@
+@host = http://localhost:5244
+
+### Login (sets cookie)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "username": "demo", "password": "pass" }
+
+### Check session
+GET {{host}}/api/auth/me
+
+### List faults
+GET {{host}}/api/faults
+
+### Create fault
+POST {{host}}/api/faults
+Content-Type: application/json
+
+{ "siteId": 1, "description": "Backhaul link flap", "severity": "Major" }
+
+### Close fault
+POST {{host}}/api/faults/101/close

@@ -1,0 +1,41 @@
+<header class="bar">
+    <h2>Create Fault</h2>
+    <nav><a routerLink="/faults">← Back to list</a></nav>
+</header>
+
+@if (loading()) {
+<p>Loading sites…</p>
+} @else {
+<form (submit)="submit($event)" class="form">
+    @if (error()) { <p class="error">{{ error() }}</p> }
+
+    <label>
+        <span>Site</span>
+        <select #siteSel [value]="siteId() ?? ''" (change)="siteId.set(+siteSel.value)">
+            @for (s of sites(); track s.id) {
+            <option [value]="s.id">{{ s.name }} — {{ s.region }} • {{ s.type }}</option>
+            }
+        </select>
+    </label>
+
+    <label>
+        <span>Severity</span>
+        <select #sevSel [value]="severity() ?? ''" (change)="onSeverityChange(sevSel.value)">
+            <option>Critical</option>
+            <option>Major</option>
+            <option>Minor</option>
+            <option>Low</option>
+        </select>
+    </label>
+
+    <label>
+        <span>Description</span>
+        <textarea #descEl rows="4" [value]="desc()" (input)="desc.set(descEl.value)"
+            placeholder="Short fault description…"></textarea>
+    </label>
+
+    <button type="submit" [disabled]="!valid || saving()">
+        {{ saving() ? 'Creating…' : 'Create Fault' }}
+    </button>
+</form>
+}

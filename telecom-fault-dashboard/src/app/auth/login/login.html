@@ -1,0 +1,23 @@
+<section class="auth">
+  <h2>Login</h2>
+
+  <form (submit)="submit($event)">
+    <label>
+      Username
+      <!-- template ref #u, read its value safely -->
+      <input #u [value]="username()" (input)="username.set(u.value)" />
+    </label>
+
+    <label>
+      Password
+      <!-- template ref #p, read its value safely -->
+      <input #p type="password" [value]="password()" (input)="password.set(p.value)" />
+    </label>
+
+    <button [disabled]="loading()">Sign in</button>
+
+    @if (error()) { <p class="err">{{ error() }}</p> }
+  </form>
+
+  <p class="hint">Demo: demo / pass</p>
+</section>
